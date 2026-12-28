@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - 'じゃんけんゲーム.zip'
+      - 'Janken_Release.zip'
       - '.github/workflows/janken-download.yml'
 
   workflow_dispatch:
@@ -33,7 +33,7 @@ jobs:
           body: |
             じゃんけんゲームの最新版です。
             このReleaseは自動更新されます。
-          files: じゃんけんゲーム.zip
+          files: Janken_Release.zip
           overwrite_files: true
           fail_on_unmatched_files: true
           make_latest: false
