@@ -6,8 +6,9 @@ on:
     branches:
       - main
     paths:
-      - 'Janken/**'
+      - 'じゃんけんゲーム.zip'
       - '.github/workflows/janken-download.yml'
+
   workflow_dispatch:
 
 # Releaseを作成・更新する権限
@@ -23,13 +24,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      # JankenフォルダをZIP化
-      - name: Create ZIP
-        run: |
-          cd Janken
-          zip -r ../じゃんけんゲーム.zip . \
-            -x "*.git*"
-
       # GitHub Releasesに登録
       - name: Upload Release
         uses: softprops/action-gh-release@v3
@@ -39,7 +33,7 @@ jobs:
           body: |
             じゃんけんゲームの最新版です。
             このReleaseは自動更新されます。
-          files: Janken.zip
+          files: じゃんけんゲーム.zip
           overwrite_files: true
           fail_on_unmatched_files: true
           make_latest: false
